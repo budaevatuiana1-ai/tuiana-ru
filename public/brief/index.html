@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бриф на&nbsp;сайт</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="intro">
+      <div class="intro-copy">
+      <a class="site-return intro-return" href="/">← На&nbsp;сайт</a>
+      <p class="eyebrow">БРИФ НА&nbsp;САЙТ · ОНЛАЙН-АНКЕТА</p>
+      <h1>Расскажите, какой сайт вам нужен</h1>
+      <p>Ответьте на&nbsp;несколько вопросов о&nbsp;своём бизнесе и&nbsp;пожеланиях. В&nbsp;конце вы получите готовое описание проекта, которое можно отправить разработчику.</p>
+      </div>
+      <a class="intro-logo-link" href="/" aria-label="Tuiana Design — на главную"><img class="intro-logo" src="assets/tuiana-design-logo.png" alt="Tuiana Design" width="669" height="591"></a>
+    </header>
+    <noscript><p class="notice">Для работы анкеты включите JavaScript в&nbsp;браузере.</p></noscript>
+    <div id="app" hidden>
+      <div class="progress">
+        <div class="progress-heading">
+          <span id="progress-text" aria-live="polite"></span>
+          <div class="save-info"><span id="save-status" role="status" aria-live="polite"></span><button type="button" class="save-help-button" id="save-help-button" aria-expanded="false" aria-controls="save-help">Как сохраняются ответы?</button><div id="save-help" class="save-help" role="region" aria-label="Как сохраняются ответы" hidden><button type="button" class="save-help-close" id="save-help-close" aria-label="Закрыть подсказку">×</button><p>Ответы сохраняются только в&nbsp;этом браузере на&nbsp;вашем устройстве и&nbsp;не отправляются на&nbsp;сервер. При очистке данных браузера черновик может исчезнуть. В&nbsp;приватном режиме и&nbsp;при ограничениях браузера сохранение может работать иначе или быть недоступно.</p></div></div>
+        </div>
+        <p id="save-warning" class="save-warning" role="alert" hidden></p>
+        <div class="track" aria-hidden="true"><div id="progress-bar"></div></div>
+      </div>
+      <form id="brief-form" novalidate>
+        <section class="step" aria-labelledby="step-1-title">
+          <h2 id="step-1-title" tabindex="-1">Информация о&nbsp;бизнесе</h2>
+          <div class="field"><label for="business-name">Как называется ваш бизнес или проект?</label><input id="business-name" name="businessName" type="text"></div>
+          <div class="field"><label for="business-description">Чем вы занимаетесь и&nbsp;что предлагаете клиентам? <span class="required">Обязательно</span></label><textarea id="business-description" name="businessDescription" rows="3" aria-required="true" aria-describedby="business-error"></textarea><p class="error" id="business-error"></p></div>
+          <fieldset class="field group" data-group="region"><legend>Где вы работаете или оказываете услуги?</legend><p class="hint">Можно выбрать несколько вариантов.</p><div class="options">
+            <label><input type="checkbox" name="region" value="local"> В&nbsp;определённом городе или регионе</label><label><input type="checkbox" name="region" value="online"> Онлайн, без привязки к&nbsp;региону</label><label><input type="checkbox" name="region" value="russia"> По&nbsp;всей России</label><label><input type="checkbox" name="region" value="other"> Другое</label>
+          </div><div class="conditional" id="region-local-wrap" hidden><label for="region-local">Укажите город или регион</label><input id="region-local" name="regionLocal" type="text" disabled></div><div class="conditional" data-other-wrap hidden><label for="region-other">Уточните, где вы работаете</label><input id="region-other" name="regionOther" type="text" aria-describedby="region-other-error" disabled><p class="error" id="region-other-error"></p></div></fieldset>
+          <fieldset class="field"><legend>У&nbsp;вас уже есть сайт?</legend><div class="options"><label><input type="radio" name="hasSite" value="yes"> Да</label><label><input type="radio" name="hasSite" value="no"> Нет</label></div></fieldset>
+          <div class="field conditional" id="site-address-wrap" hidden><label for="site-address">Укажите адрес сайта</label><input id="site-address" name="siteAddress" type="text" disabled></div>
+          <fieldset class="field conditional" id="site-plan-wrap" hidden disabled><legend>Что вы планируете сделать?</legend><div class="options"><label><input type="radio" name="sitePlan" value="improve"> Доработать существующий сайт</label><label><input type="radio" name="sitePlan" value="replace"> Создать новый сайт взамен существующего</label><label><input type="radio" name="sitePlan" value="separate"> Создать отдельный новый сайт</label><label><input type="radio" name="sitePlan" value="undecided"> Пока не определился</label></div></fieldset>
+          <div class="field"><label for="business-extra">Что ещё важно рассказать о&nbsp;проекте?</label><textarea id="business-extra" name="businessExtra" rows="3"></textarea></div>
+        </section>
+        <section class="step" aria-labelledby="step-2-title" hidden>
+          <h2 id="step-2-title" tabindex="-1">Цель сайта и&nbsp;аудитория</h2>
+          <fieldset class="field group" data-group="goals" aria-describedby="goals-error"><legend>Зачем вам нужен сайт? <span class="required">Обязательно</span></legend><p class="hint">Можно выбрать несколько вариантов.</p><div class="options">
+            <label><input type="checkbox" name="goals" value="about"> Рассказать о&nbsp;проекте</label><label><input type="checkbox" name="goals" value="leads"> Получать обращения</label><label><input type="checkbox" name="goals" value="sales"> Продавать товары или услуги</label><label><input type="checkbox" name="goals" value="portfolio"> Показывать работы</label><label><input type="checkbox" name="goals" value="other"> Другое</label>
+          </div><p class="error" id="goals-error"></p><div class="conditional" data-other-wrap hidden><label for="goals-other">Уточните другую цель</label><input id="goals-other" name="goalsOther" type="text" aria-describedby="goals-other-error"><p class="error" id="goals-other-error"></p></div></fieldset>
+          <div class="field"><label for="audience">Кто ваши клиенты или будущие посетители?</label><textarea id="audience" name="audience" rows="3"></textarea></div>
+          <fieldset class="field group" data-group="actions"><legend>Что вы хотите, чтобы посетитель сделал?</legend><p class="hint">Можно выбрать несколько вариантов.</p><div class="options">
+            <label><input type="checkbox" name="actions" value="call"> Позвонил</label><label><input type="checkbox" name="actions" value="message"> Написал сообщение</label><label><input type="checkbox" name="actions" value="request"> Оставил заявку</label><label><input type="checkbox" name="actions" value="buy"> Купил товар или услугу</label><label><input type="checkbox" name="actions" value="learn"> Узнал информацию</label><label><input type="checkbox" name="actions" value="other"> Другое</label><label><input type="checkbox" name="actions" value="unknown"> Пока не знаю</label>
+          </div><div class="conditional" data-other-wrap hidden><label for="actions-other">Уточните другое действие</label><input id="actions-other" name="actionsOther" type="text" aria-describedby="actions-other-error"><p class="error" id="actions-other-error"></p></div></fieldset>
+          <div class="field"><label for="audience-extra">Что ещё важно знать о&nbsp;ваших клиентах?</label><textarea id="audience-extra" name="audienceExtra" rows="3"></textarea></div>
+        </section>
+        <section class="step" aria-labelledby="step-3-title" hidden>
+          <h2 id="step-3-title" tabindex="-1">Структура и&nbsp;функции</h2>
+          <p>Отметьте ваши пожелания. Окончательное решение можно обсудить с&nbsp;разработчиком.</p>
+          <fieldset class="field group" data-group="content"><legend>Что вы хотели бы рассказать или показать на&nbsp;сайте?</legend><p class="hint">Можно выбрать несколько вариантов, в&nbsp;том числе и&nbsp;услуги, и&nbsp;товары.</p><div class="options">
+            <label><input type="checkbox" name="content" value="about"> О&nbsp;проекте</label><label class="option-description"><input type="checkbox" name="content" value="services"><span><strong>Услуги</strong><small>То, что вы делаете для клиентов: консультации, разработка сайтов, ремонт, процедуры</small></span></label><label class="option-description"><input type="checkbox" name="content" value="products"><span><strong>Товары и&nbsp;готовые продукты</strong><small>То, что можно выбрать и&nbsp;купить: одежда, косметика, готовые шаблоны, цифровые материалы</small></span></label><label><input type="checkbox" name="content" value="prices"> Цены</label><label><input type="checkbox" name="content" value="portfolio"> Примеры работ</label><label><input type="checkbox" name="content" value="reviews"> Отзывы</label><label><input type="checkbox" name="content" value="contacts"> Контакты</label><label><input type="checkbox" name="content" value="other"> Другое</label><label><input type="checkbox" name="content" value="unknown"> Пока не знаю</label>
+          </div><div class="conditional" data-other-wrap hidden><label for="content-other">Уточните, что ещё показать</label><input id="content-other" name="contentOther" type="text" aria-describedby="content-other-error"><p class="error" id="content-other-error"></p></div></fieldset>
+          <fieldset class="field group" data-group="features"><legend>Что посетитель сможет сделать на&nbsp;вашем сайте?</legend><p class="hint">Можно выбрать несколько вариантов.</p><div class="options feature-options">
+            <label><input type="checkbox" name="features" value="request"><span><strong>Отправить заявку</strong><small>Заполнить форму, оставить контакты и&nbsp;вопрос</small></span></label>
+            <label><input type="checkbox" name="features" value="messenger"><span><strong>Написать в&nbsp;мессенджер</strong><small>Перейти в&nbsp;чат с&nbsp;вами одним нажатием</small></span></label>
+            <label><input type="checkbox" name="features" value="catalog"><span><strong>Посмотреть товары</strong><small>Открыть каталог с&nbsp;фотографиями, описаниями и&nbsp;ценами</small></span></label>
+            <label><input type="checkbox" name="features" value="order"><span><strong>Оформить заказ</strong><small>Выбрать товары и&nbsp;отправить заказ. Онлайн-оплата обсуждается отдельно</small></span></label>
+            <label><input type="checkbox" name="features" value="booking"><span><strong>Записаться на&nbsp;услугу</strong><small>Оставить запрос на&nbsp;запись или выбрать свободное время</small></span></label>
+            <label><input type="checkbox" name="features" value="map"><span><strong>Посмотреть расположение</strong><small>Увидеть адрес на&nbsp;карте и&nbsp;построить маршрут</small></span></label>
+            <label><input type="checkbox" name="features" value="other"><span><strong>Другое</strong><small>Если нужна возможность, которой нет в&nbsp;списке</small></span></label>
+            <label><input type="checkbox" name="features" value="unknown"><span><strong>Пока не знаю</strong><small>Можно определить необходимые функции вместе с&nbsp;разработчиком</small></span></label>
+          </div><div class="conditional" data-other-wrap hidden><label for="features-other">Уточните другое пожелание</label><input id="features-other" name="featuresOther" type="text" aria-describedby="features-other-error"><p class="error" id="features-other-error"></p></div></fieldset>
+          <fieldset class="field conditional" id="booking-wrap" hidden disabled><legend>Как должна работать запись?</legend><div class="options"><label><input type="radio" name="bookingMode" value="request"> Оставить запрос на&nbsp;запись</label><label><input type="radio" name="bookingMode" value="time"> Самостоятельно выбрать свободное время</label><label><input type="radio" name="bookingMode" value="unknown"> Пока не знаю</label></div></fieldset>
+          <div class="field"><label for="examples">Есть ли сайты, которые вам нравятся?</label><p class="hint" id="examples-hint">Можно указать адреса или названия.</p><textarea id="examples" name="examples" rows="2" aria-describedby="examples-hint"></textarea></div>
+          <div class="field"><label for="examples-like">Что именно вам в&nbsp;них нравится?</label><textarea id="examples-like" name="examplesLike" rows="3"></textarea></div>
+        </section>
+        <section class="step" aria-labelledby="step-4-title" hidden>
+          <h2 id="step-4-title" tabindex="-1">Материалы, сроки и&nbsp;пожелания</h2>
+          <fieldset class="field group" data-group="materials"><legend>Какие материалы у&nbsp;вас уже есть?</legend><p class="hint">Можно выбрать несколько вариантов.</p><div class="options">
+            <label><input type="checkbox" name="materials" value="texts"> Тексты</label><label><input type="checkbox" name="materials" value="photos"> Фотографии</label><label><input type="checkbox" name="materials" value="logo"> Логотип</label><label><input type="checkbox" name="materials" value="colors"> Фирменные цвета</label><label><input type="checkbox" name="materials" value="other"> Другое</label><label><input type="checkbox" name="materials" value="none"> Материалов пока нет</label><label><input type="checkbox" name="materials" value="unknown"> Пока не знаю</label>
+          </div><div class="conditional" data-other-wrap hidden><label for="materials-other">Уточните другие материалы</label><input id="materials-other" name="materialsOther" type="text" aria-describedby="materials-other-error"><p class="error" id="materials-other-error"></p></div></fieldset>
+          <fieldset class="field"><legend>Когда вы хотели бы запустить сайт?</legend><div class="options"><label><input type="radio" name="deadline" value="soon"> Как можно скорее</label><label><input type="radio" name="deadline" value="date"> Есть конкретная дата</label><label><input type="radio" name="deadline" value="undecided"> Срок не определён</label><label><input type="radio" name="deadline" value="unknown"> Пока не знаю</label></div></fieldset>
+          <div class="field conditional" id="date-wrap" hidden><label for="launch-date">Какая дата вам подходит? <span class="required">Обязательно при выборе конкретной даты</span></label><input id="launch-date" name="launchDate" type="date" aria-describedby="date-error"><p class="error" id="date-error"></p></div>
+          <fieldset class="field" aria-describedby="budget-mode-error"><legend>Есть ли ориентир по&nbsp;бюджету?</legend><p class="hint">Это поможет разработчику предложить подходящее решение. Вопрос необязательный</p><p class="hint" id="legacy-budget-note" hidden></p><input type="hidden" name="legacyBudget" disabled><div class="options"><label><input type="radio" name="budgetMode" value="known" aria-describedby="budget-mode-error"> Да, есть примерный бюджет</label><label><input type="radio" name="budgetMode" value="undecided" aria-describedby="budget-mode-error"> Пока не определился с&nbsp;бюджетом</label><label><input type="radio" name="budgetMode" value="ask" aria-describedby="budget-mode-error"> Хочу сначала узнать стоимость разработки</label></div><p class="error" id="budget-mode-error"></p><div class="conditional" id="budget-wrap" hidden><label for="budget">Укажите сумму или диапазон</label><p class="hint" id="budget-hint">Например, 50 000–80 000 ₽</p><input id="budget" name="budget" type="text" aria-describedby="budget-hint budget-error" disabled><p class="error" id="budget-error"></p></div></fieldset>
+          <div class="field"><label for="appearance">Есть ли пожелания к&nbsp;внешнему виду?</label><textarea id="appearance" name="appearance" rows="3"></textarea></div>
+          <div class="field"><label for="extra">Что ещё важно сообщить разработчику?</label><textarea id="extra" name="extra" rows="3"></textarea></div>
+        </section>
+        <nav class="navigation" aria-label="Переходы по анкете">
+          <button type="button" id="back" class="secondary" hidden>Назад</button>
+          <button type="button" id="restart" class="text-button">Начать заново</button>
+          <button type="submit" id="next">Далее</button>
+        </nav>
+      </form>
+      <section id="result" aria-labelledby="result-title" hidden>
+        <h2 id="result-title" tabindex="-1">Описание вашего проекта готово</h2>
+        <p class="result-subtitle">Вы ответили на&nbsp;основные вопросы о&nbsp;будущем сайте. Теперь у&nbsp;нас есть отправная точка для обсуждения вашего проекта.</p>
+        <div class="result-layout">
+        <aside class="result-panel" aria-label="Действия с брифом">
+        <div class="result-guidance">
+          <h3>Что делать дальше?</h3>
+          <p>Скопируйте бриф или скачайте его файлом и&nbsp;отправьте мне в&nbsp;сообщении.</p>
+          <p>Я изучу ваши ответы, при необходимости задам уточняющие вопросы и&nbsp;предложу подходящий вариант разработки. После этого сможем обсудить сроки и&nbsp;стоимость.</p>
+          <p class="result-privacy">Документ не отправляется автоматически. Вы сами решаете, когда и&nbsp;кому его отправить.</p>
+        </div>
+        <div class="result-actions">
+          <button type="button" id="edit-answers" class="secondary">К&nbsp;началу анкеты</button>
+          <button type="button" id="copy-brief" class="secondary">Копировать бриф</button>
+          <button type="button" id="download-brief">Скачать бриф</button>
+        </div>
+        <div class="contact-block">
+          <h3>Отправьте бриф в&nbsp;Tuiana Design</h3>
+          <p>Скопируйте готовый бриф или скачайте файл. Затем откройте удобный мессенджер, вставьте текст или прикрепите файл и&nbsp;отправьте мне.</p>
+          <div class="contact-actions">
+            <a href="https://t.me/TuianaBudaeva" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a href="https://max.ru/u/f9LHodD0cOLVzbeUjSBCti3mXF-PsDmLnOhAEZZDcd8IxJFpycXI89Nfxz0" target="_blank" rel="noopener noreferrer">MAX</a>
+          </div>
+          <p class="contact-note">Мессенджер откроется отдельно. Бриф автоматически не отправляется.</p>
+        </div>
+        <p id="copy-status" role="status" aria-live="polite"></p>
+        </aside>
+        <div class="result-document-column">
+        <article id="brief-document" class="brief-document" aria-label="Бриф на разработку сайта"></article>
+        <button type="button" id="result-top" class="text-button"><span aria-hidden="true">↑</span> Наверх</button>
+        <a class="site-return result-return" href="/">← На&nbsp;сайт</a>
+        </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -6,7 +6,7 @@ import './Footer.css'
 
 const socialLinks = [
   { label: 'Telegram', href: 'https://t.me/TuianaBudaeva' },
-  { label: 'MAX', href: 'https://max.ru/u/f9LHodD0cOJDGbO0Sorwblf99n3A7bCVNPyelDjsJJW77eyRZo7ssG4wJr4' },
+  { label: 'MAX', href: 'https://max.ru/u/f9LHodD0cOLVzbeUjSBCti3mXF-PsDmLnOhAEZZDcd8IxJFpycXI89Nfxz0' },
   { label: 'VK', href: 'https://vk.ru/tuiana.design' },
   { label: 'Instagram', href: 'https://www.instagram.com/tuiana.design/' },
 ]
@@ -151,7 +151,7 @@ export default function Footer() {
                     onClick={
                       l.href === 'https://t.me/TuianaBudaeva'
                         ? () => trackMetrikaGoal('lead_telegram')
-                        : l.href === 'https://max.ru/u/f9LHodD0cOJDGbO0Sorwblf99n3A7bCVNPyelDjsJJW77eyRZo7ssG4wJr4'
+                        : l.href === 'https://max.ru/u/f9LHodD0cOLVzbeUjSBCti3mXF-PsDmLnOhAEZZDcd8IxJFpycXI89Nfxz0'
                           ? () => trackMetrikaGoal('lead_max')
                           : undefined
                     }

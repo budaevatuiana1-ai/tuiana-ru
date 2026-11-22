@@ -29,6 +29,9 @@ export default function ContactSection() {
             <p className="contact__note">
               <span className="contact__note-accent">Можно написать без готового ТЗ</span> — достаточно описать задачу своими словами.
             </p>
+            <a className="contact__brief-link" href="/brief/">
+              Подготовить бриф на{'\u00A0'}сайт
+            </a>
           </div>
 
           {/* ── Right column ── */}
@@ -49,7 +52,7 @@ export default function ContactSection() {
 
             <a
               className="contact__action"
-              href="https://max.ru/u/f9LHodD0cOJDGbO0Sorwblf99n3A7bCVNPyelDjsJJW77eyRZo7ssG4wJr4"
+              href="https://max.ru/u/f9LHodD0cOLVzbeUjSBCti3mXF-PsDmLnOhAEZZDcd8IxJFpycXI89Nfxz0"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackMetrikaGoal('lead_max')}

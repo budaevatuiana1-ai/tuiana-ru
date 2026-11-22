@@ -50,7 +50,7 @@ const HOME_JSON_LD = {
       image: 'https://tuiana.ru/about/tuiana-office.webp',
       sameAs: [
         'https://t.me/TuianaBudaeva',
-        'https://max.ru/u/f9LHodD0cOJDGbO0Sorwblf99n3A7bCVNPyelDjsJJW77eyRZo7ssG4wJr4',
+        'https://max.ru/u/f9LHodD0cOLVzbeUjSBCti3mXF-PsDmLnOhAEZZDcd8IxJFpycXI89Nfxz0',
         'https://vk.ru/tuiana.design',
         'https://www.instagram.com/tuiana.design/',
       ],
